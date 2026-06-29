@@ -1,0 +1,97 @@
+.quiz-img-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* SVG radial glow pattern — renders instantly, no network */
+.quiz-img-pattern {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+/* Fallback content on top of gradient */
+.quiz-img-fallback-content {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  padding: 16px;
+}
+
+.quiz-img-emoji-big {
+  font-size: 72px;
+  filter: drop-shadow(0 6px 24px rgba(0,0,0,0.7));
+  animation: quiz-float 3s ease-in-out infinite;
+  display: block;
+  line-height: 1;
+}
+
+.quiz-img-topic-label {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+  padding: 5px 14px;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid;
+}
+
+/* Shimmer while AI image generates */
+.quiz-img-shimmer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,0.06) 50%,
+    rgba(255,255,255,0) 100%
+  );
+  background-size: 200% 100%;
+  animation: quiz-shimmer 1.8s ease-in-out infinite;
+}
+
+/* AI Image — fades in over the fallback */
+.quiz-img-real {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  border-radius: inherit;
+  z-index: 10;
+}
+
+.quiz-img-real.visible {
+  opacity: 1;
+}
+
+@keyframes quiz-float {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50%       { transform: translateY(-10px) scale(1.05); }
+}
+
+@keyframes quiz-shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}

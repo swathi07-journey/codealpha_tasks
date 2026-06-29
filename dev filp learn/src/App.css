@@ -1,0 +1,6 @@
+/* Reset Vite defaults */
+#app { max-width: unset; }
+.logo { display: none; }
+
+/* Global spinner */
+@keyframes spin { to { transform: rotate(360deg); } }
